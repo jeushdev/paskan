@@ -1,0 +1,23 @@
+{
+  "name": "paskan",
+  "version": "1.0.0",
+  "description": "A 3D tree that turns into a scannable QR when you look at it from above.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "wrangler d1 migrations apply DB --local && wrangler dev",
+    "test": "node --test tests/api.test.mjs",
+    "reports": "node scripts/moderate.mjs reports",
+    "takedown": "node scripts/moderate.mjs takedown",
+    "deploy": "node scripts/check-ready.mjs && wrangler d1 migrations apply DB --remote -c wrangler.production.jsonc && wrangler deploy -c wrangler.production.jsonc",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "wrangler": "^4.176.2"
+  }
+}

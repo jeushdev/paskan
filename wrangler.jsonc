@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "paskan",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  // Who runs the site and how to reach them. Shown on /terms and /privacy, for example: "Juan Cruz, hello@example.com"
+  // Leave it empty here. The live values go in wrangler.production.jsonc, which Git ignores (see the README).
+  "vars": { "CONTACT": "" },
+  // Files in public/ are served first; everything else (/api, /og, /edit, /<name>) goes to the Worker.
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [
+    // database_id stays a placeholder here. preview_database_id only names the local copy that npm run dev uses.
+    {
+      "binding": "DB",
+      "database_name": "paskan",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "preview_database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations",
+    },
+  ],
+  // Slows down anyone guessing links one after another. Generous, because phones on one mobile network can share an address.
+  "ratelimits": [{ "name": "READS", "namespace_id": "2412", "simple": { "limit": 300, "period": 60 } }],
+  // Every day at 2 AM in Manila: remove trees nobody has changed for 180 days.
+  "triggers": { "crons": ["0 18 * * *"] },
+  // Keep error messages, but not a record of who opened which page.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
+}
